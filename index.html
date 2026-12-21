@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask 588 — Ask Professor Volinsky's Papers</title>
+<meta name="description" content="Ask the Papers: search over 500 papers by Prof. Alex A. Volinsky and read the exact passage that answers, with audiobook and video-abstract links.">
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --bg:#fdfdfa; --mut:#666; --acc:#8a6d00; --card:#fff; --line:#e3e0d5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#eee; --bg:#161613; --mut:#aaa; --acc:#e3c565; --card:#1f1f1c; --line:#38362c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:17px/1.55 Georgia,'Times New Roman',serif; }
+  main { max-width:760px; margin:0 auto; padding:2.2rem 1.1rem 3rem; }
+  h1 { font-size:2.1rem; margin:0 0 .2rem; }
+  .sub { color:var(--mut); margin:0 0 1.6rem; }
+  form { display:flex; gap:.5rem; }
+  input[type=search] { flex:1; min-width:0; padding:.75rem .9rem; font-size:1.05rem;
+    border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); }
+  button.go { padding:.75rem 1.2rem; font-size:1.05rem; border:0; border-radius:8px;
+    background:var(--acc); color:#fff; cursor:pointer; }
+  @media (prefers-color-scheme: dark) { button.go { color:#161613; } }
+  .examples { margin:.9rem 0 0; color:var(--mut); font-size:.95rem; }
+  .ex { background:none; border:1px solid var(--line); border-radius:999px; color:var(--fg);
+    padding:.28rem .8rem; margin:.25rem .25rem 0 0; cursor:pointer; font:inherit; font-size:.92rem; }
+  #status { color:var(--mut); min-height:1.4em; margin:.8rem 0 0; }
+  .hit { background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:1rem 1.15rem; margin:1rem 0; }
+  .hit h2 { font-size:1.08rem; margin:0 0 .55rem; line-height:1.4; }
+  .badge { font-size:.78rem; font-family:system-ui,sans-serif; border:1px solid var(--acc);
+    color:var(--acc); border-radius:999px; padding:.08rem .55rem; white-space:nowrap; }
+  blockquote { margin:0; padding-left:.9rem; border-left:3px solid var(--acc);
+    overflow-wrap:anywhere; }
+  .links { margin:.65rem 0 0; font-size:.95rem; }
+  .links a { color:var(--acc); }
+  .none { color:var(--mut); }
+  footer { margin-top:2.6rem; padding-top:1rem; border-top:1px solid var(--line);
+    color:var(--mut); font-size:.92rem; }
+  footer a { color:var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask 588</h1>
+  <p class="sub">Ask the Papers — search <span id="count">over 500</span> papers by
+  Prof. Alex A. Volinsky (University of South Florida) and read the exact passage
+  that answers. No paraphrase, no invented claims: the paper speaks for itself.</p>
+
+  <form id="form">
+    <input type="search" id="q" placeholder="e.g. why does a dry trap smell?"
+           aria-label="Your question" autocomplete="off">
+    <button class="go" type="submit">Ask</button>
+  </form>
+  <p class="examples">Try:
+    <button class="ex" type="button">thin film adhesion fracture energy</button>
+    <button class="ex" type="button">nanoindentation 10 percent rule</button>
+    <button class="ex" type="button">dry trap sewer gas odor hotel</button>
+    <button class="ex" type="button">NiTi wire diameter martensite</button>
+    <button class="ex" type="button">Chinese plumbing toilet flange wax ring</button>
+  </p>
+  <p id="status" role="status"></p>
+  <section id="results" aria-live="polite"></section>
+
+  <footer>
+    <p>Passages are quoted verbatim from the papers. Search is English only;
+    Russian and Chinese papers are included through their English title and
+    abstract and marked abstract-only — where the abstract comes from the
+    author's English companion paper, the badge says so. Papers without full
+    text are marked metadata-only. Full list, PDFs, audiobooks and video
+    abstracts: <a href="https://sites.usf.edu/volinsky/publications/">USF publications page</a>.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
